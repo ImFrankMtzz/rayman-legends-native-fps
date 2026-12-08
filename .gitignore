@@ -1,0 +1,7 @@
+*.obj
+__pycache__/
+dist/*.zip
+dist/SHA256SUMS.txt
+dist/README.md
+dist/rcp-testing/
+GameBanana-draft.md
