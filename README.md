@@ -1,38 +1,34 @@
 # Rayman Legends Native FPS
 
-Native 60, 120, or 180 FPS rendering for the original 2013 PC game, with gameplay updated at 60 Hz. The higher presets draw the scene multiple times per simulation tick and interpolate render data for camera movement, sprites, and the black swirl transition.
+One Rayman Control Panel mod for the original 2013 PC game. Choose the FPS in Rayman’s Options menu and select Accept to apply and save it. Higher FPS modes schedule native frames between the 60 Hz simulation ticks and smooth camera motion, sprites, and the black swirl transition.
 
-## Compatibility
+## Install
 
-This release supports the Ubisoft Connect build with the following clean executable SHA-256.
+Download the RCP ZIP from the [1.0.0 release](https://github.com/kaanreal/rayman-legends-native-fps/releases/tag/v1.0.0).
 
-```text
-C321765187A4143F6D923E40B162A3C55F279B215F41514360F7A84A8BD2AFA5
-```
+1. Close Rayman Legends. Remove any older Native FPS preset in RCP, or restore the original executable if you used the standalone installer.
+2. Check your clean Ubisoft Connect executable by running `Get-FileHash -LiteralPath '.\Rayman Legends.exe'` in PowerShell from the game folder. This mod supports SHA-256 `C321765187A4143F6D923E40B162A3C55F279B215F41514360F7A84A8BD2AFA5`.
+3. In Rayman Control Panel, open Rayman Legends â†’ Mod Loader â†’ **Install from file**. Select the configurable ZIP and apply the changes.
 
-Other executable builds, including Steam, need separate validation. The render presets use whole multiples of 60 Hz. Choose a preset at or below your display refresh rate. For the most even VSync cadence, match the preset to a supported refresh mode in Windows. On a 144 Hz or 165 Hz display, use the 120 FPS preset and a 120 Hz display mode if available.
+## Choose your FPS
 
-The patch retains the borderless/windowed presentation path at every preset. It does not change Windows display settings, GPU driver settings, or saves. The original 180 FPS setup used a 180 Hz desktop and VSync. Alt-Tab behavior can vary and is still being tested.
+Open **Options** and use the **Frame Rate** arrows between **Resolution** and **Window**. Select **Accept** to apply and save your choice without restarting, or **Cancel** to keep the current rate. The mod also reads `%LOCALAPPDATA%\RaymanNativeFPS.ini` at startup. A missing file or invalid value uses 60 FPS.
 
-## Install, switch, or restore
+Available FPS presets are 60, 75, 90, 100, 120, 144, 160, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500, and 540.
 
-Close Rayman and extract the standalone ZIP. From a PowerShell window in the extracted folder, run:
+If the selected FPS is above the primary display’s active refresh rate, the game caps rendering at that refresh rate and shows the limit in Options. For even VSync pacing, match the preset to a supported Windows refresh mode. The patch uses fractional scheduling for rates such as 144 and 165 FPS to preserve the original gameplay timing. The patch uses borderless presentation and does not change Windows display settings.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
-```
+## Restore
 
-The installer looks up the Ubisoft Connect game path and prompts for `60`, `120`, `180`, `Restore`, or `Status`. If needed, pass `-GameDirectory "D:\Games\Rayman Legends"` and `-Mode 120` to the same command. If the game folder requires administrator write access, run PowerShell as administrator.
-
-The installer verifies the executable before writing, keeps a verified original backup beside it, and checks the result before replacing the game executable. Select `Restore` to return to the original game executable. Use only one executable patch at a time.
+Disable the mod in RCP and apply changes. The config can stay in Local AppData for next time.
 
 ## Build from source
 
-Use Python with `pefile` installed and run these commands from an x86 Visual Studio developer command prompt.
+Install Python's `pefile` package and run the following from an x86 Visual Studio developer command prompt:
 
 ```cmd
 ml /nologo /c /coff twirl.asm
-python build.py "C:\path\to\clean\Rayman Legends.exe"
+python build.py "C:\path\to\clean\Rayman Legends.exe" "C:\path\to\Bundle_PC.ipk"
 ```
 
-The build generates the standalone patch manifest and Rayman Control Panel test packages. The release includes patch data only. Players supply their own copy of the game.
+The build produces the RCP ZIP in `dist`. If RCP has already modified Options, you can pass the stock `menustart_options.isc.ckd` from its file history in place of the archive. It contains an executable delta and an updated Options scene built from the local game archive. Players supply their own copy of the game.
